@@ -72,8 +72,7 @@ export function TeachersPage() {
       setRows(res.data.data || []);
       setMeta(res.data.meta || { page, limit, total: 0, totalPages: 1 });
     } catch (e) {
-      // message.error(e?.response?.data?.error?.message || "Không tải được dữ liệu");
-      // For UI demo, if API fails, we could use mock data but let's stick to real API for now
+      
     } finally {
       setLoading(false);
     }

@@ -9,8 +9,7 @@ export async function getDashboardStats(_req, res) {
     User.countDocuments({ isDeleted: false }),
   ]);
 
-  // For now, these are placeholder values as we don't have Class/Student models in the schema images
-  // but they were mentioned in the previous UI implementation
+  
   const classCount = 12;
   const studentCount = 450;
 

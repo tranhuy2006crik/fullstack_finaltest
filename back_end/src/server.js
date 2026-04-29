@@ -9,13 +9,13 @@ async function main() {
 
   const server = http.createServer(app);
   server.listen(env.PORT, () => {
-    // eslint-disable-next-line no-console
+    
     console.log(`[api] listening on :${env.PORT}`);
   });
 }
 
 main().catch((err) => {
-  // eslint-disable-next-line no-console
+  
   console.error("[api] failed to start", err);
   process.exit(1);
 }); 

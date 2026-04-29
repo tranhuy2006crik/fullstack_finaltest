@@ -66,8 +66,7 @@ export async function createTeacher(req, res) {
     createdUserId = user._id;
 
     let code = generate10DigitCode();
-    // retry on unique collisions
-    // eslint-disable-next-line no-constant-condition
+    
     while (true) {
       const exists = await Teacher.findOne({ code });
       if (!exists) break;

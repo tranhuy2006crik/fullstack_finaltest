@@ -30,7 +30,7 @@ export function TeacherPositionsPage() {
       const res = await api.get("/teacher-positions");
       setData(res.data.data || []);
     } catch (e) {
-      // message.error(e?.response?.data?.error?.message || "Không tải được dữ liệu");
+      
     } finally {
       setLoading(false);
     }

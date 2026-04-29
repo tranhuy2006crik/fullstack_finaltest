@@ -29,7 +29,7 @@ async function run() {
   const teachers = JSON.parse(teachersStr).map(reviveExtendedJson);
   
   try {
-    const res = await Teacher.insertMany(teachers); // removed ordered: false
+    const res = await Teacher.insertMany(teachers); 
     console.log('Teacher insert length:', res.length);
   } catch (e) {
     console.error('Teacher Insert Error:', e.message);

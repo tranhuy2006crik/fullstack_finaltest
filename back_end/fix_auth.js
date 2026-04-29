@@ -9,14 +9,13 @@ async function fixUsers() {
 
   const passwordHash = await bcrypt.hash("123456", 10);
 
-  // 1. Update existing users to have a default passwordHash if missing
   const result = await User.updateMany(
     { passwordHash: { $exists: false } },
     { $set: { passwordHash: passwordHash } }
   );
   console.log(`Updated ${result.modifiedCount} users with default passwordHash`);
 
-  // 2. Ensure admin@example.com exists
+  
   const adminEmail = "admin@example.com";
   const existingAdmin = await User.findOne({ email: adminEmail });
   

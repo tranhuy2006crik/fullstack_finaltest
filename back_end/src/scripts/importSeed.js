@@ -58,14 +58,14 @@ async function main() {
     readJsonFile(path.resolve(positionsPath)),
   ]);
 
-  // Drop + re-import (safe for test environment)
+ 
   await Promise.all([
     User.deleteMany({}),
     Teacher.deleteMany({}),
     TeacherPosition.deleteMany({}),
   ]);
 
-  // Hash password for users and ensure isDeleted is false
+ 
   const defaultHash = await bcrypt.hash("123456", 10);
   users.forEach((u, i) => {
     u.passwordHash = defaultHash;
@@ -81,12 +81,12 @@ async function main() {
     p.isDeleted = false;
   });
 
-  // import order: positions -> users -> teachers
+  
   if (positions.length) await TeacherPosition.insertMany(positions);
   if (users.length) await User.insertMany(users);
   if (teachers.length) await Teacher.insertMany(teachers);
 
-  // Re-create the admin user to ensure admin access
+  
   const adminExists = await User.findOne({ email: "admin@school.edu.vn" });
   if (!adminExists) {
     await User.create({
@@ -97,7 +97,7 @@ async function main() {
     });
   }
 
-  // eslint-disable-next-line no-console
+  
   console.log("[seed] imported", {
     positions: positions.length,
     users: users.length,
@@ -108,7 +108,6 @@ async function main() {
 }
 
 main().catch((e) => {
-  // eslint-disable-next-line no-console
   console.error("[seed] failed", e);
   process.exit(1);
 });

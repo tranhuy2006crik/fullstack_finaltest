@@ -68,9 +68,6 @@ export async function deleteTeacherPosition(req, res) {
   const doc = await TeacherPosition.findOne({ _id: id, isDeleted: false });
   if (!doc) throw badRequest("Position not found");
 
-  // Optional: Check if any teacher is using this position
-  // const inUse = await Teacher.countDocuments({ teacherPositionsId: id, isDeleted: false });
-  // if (inUse > 0) throw badRequest("Position is in use by teachers");
 
   await TeacherPosition.findByIdAndUpdate(id, { isDeleted: true });
 
